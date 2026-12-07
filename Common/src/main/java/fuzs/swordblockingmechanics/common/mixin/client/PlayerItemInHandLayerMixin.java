@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import fuzs.swordblockingmechanics.common.SwordBlockingMechanics;
 import fuzs.swordblockingmechanics.common.client.handler.FirstPersonRenderingHandler;
-import fuzs.swordblockingmechanics.common.client.helper.AdvancedBlockingRenderer;
+import fuzs.swordblockingmechanics.common.client.helper.LegacyBlockingRenderer;
 import fuzs.swordblockingmechanics.common.config.ClientConfig;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
@@ -44,7 +44,7 @@ abstract class PlayerItemInHandLayerMixin<S extends AvatarRenderState, M extends
             if (state.useItemHand == interactionHand && RenderStateExtraData.getOrDefault(state,
                     FirstPersonRenderingHandler.IS_BLOCKING_RENDER_PROPERTY_KEY,
                     false)) {
-                AdvancedBlockingRenderer.submitBlockingWithSword(state,
+                LegacyBlockingRenderer.submitBlockingWithSword(state,
                         this.getParentModel(),
                         item,
                         arm,
