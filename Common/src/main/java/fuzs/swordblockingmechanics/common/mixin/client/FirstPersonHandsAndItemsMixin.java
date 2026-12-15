@@ -1,6 +1,6 @@
 package fuzs.swordblockingmechanics.common.mixin.client;
 
-import fuzs.swordblockingmechanics.common.init.ModRegistry;
+import fuzs.swordblockingmechanics.common.init.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.FirstPersonHandsAndItems;
 import net.minecraft.client.player.LocalPlayer;
@@ -18,7 +18,7 @@ abstract class FirstPersonHandsAndItemsMixin {
         // Don't play the re-equip animation when beginning to use an item, like shield or bow.
         LocalPlayer player = Minecraft.getInstance().player;
         if (player.isUsingItem() && player.getUsedItemHand() == hand) {
-            if (player.getUseItem().is(ModRegistry.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
+            if (player.getUseItem().is(ModTags.Items.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
                 callback.cancel();
             }
         }

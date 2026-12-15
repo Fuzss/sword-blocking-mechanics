@@ -4,14 +4,13 @@ import fuzs.swordblockingmechanics.common.SwordBlockingMechanics;
 import fuzs.swordblockingmechanics.common.config.ServerConfig;
 import fuzs.swordblockingmechanics.common.handler.SwordBlockingHandler;
 import fuzs.swordblockingmechanics.common.init.ModRegistry;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 
 public record ParryCooldown(int cooldownTicks) {
     public static final ParryCooldown ZERO = new ParryCooldown(0);
 
     public double getCooldownProgress() {
-        return Mth.clamp(
+        return Math.clamp(
                 1.0 - this.cooldownTicks / (double) SwordBlockingMechanics.CONFIG.get(ServerConfig.class).parryWindow,
                 0.0,
                 1.0);

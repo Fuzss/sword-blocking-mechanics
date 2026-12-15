@@ -10,6 +10,7 @@ import fuzs.swordblockingmechanics.common.SwordBlockingMechanics;
 import fuzs.swordblockingmechanics.common.attachment.ParryCooldown;
 import fuzs.swordblockingmechanics.common.config.ServerConfig;
 import fuzs.swordblockingmechanics.common.init.ModRegistry;
+import fuzs.swordblockingmechanics.common.init.ModTags;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -36,7 +37,7 @@ public class SwordBlockingHandler {
             return EventResultHolder.pass();
         }
 
-        if (player.getItemInHand(interactionHand).is(ModRegistry.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
+        if (player.getItemInHand(interactionHand).is(ModTags.Items.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
             if (!SwordBlockingMechanics.CONFIG.get(ServerConfig.class).prioritizeOffHand
                     || interactionHand != InteractionHand.MAIN_HAND || canStartBlocking(player,
                     player.getOffhandItem())) {
@@ -58,7 +59,7 @@ public class SwordBlockingHandler {
     }
 
     private static boolean canStartBlocking(Player player, ItemStack itemStack) {
-        if (itemStack.is(ModRegistry.OVERRIDES_SWORD_IN_OFFHAND_BLOCKING_ITEM_TAG)) {
+        if (itemStack.is(ModTags.Items.OVERRIDES_SWORD_IN_OFFHAND_BLOCKING_ITEM_TAG)) {
             return false;
         }
 
@@ -80,7 +81,7 @@ public class SwordBlockingHandler {
             return EventResult.PASS;
         }
 
-        if (itemStack.is(ModRegistry.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
+        if (itemStack.is(ModTags.Items.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
             remainingUseDuration.accept(DEFAULT_ITEM_USE_DURATION);
         }
 
@@ -92,7 +93,7 @@ public class SwordBlockingHandler {
             return EventResult.PASS;
         }
 
-        if (livingEntity instanceof Player player && itemStack.is(ModRegistry.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
+        if (livingEntity instanceof Player player && itemStack.is(ModTags.Items.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG)) {
             ParryCooldown.resetCooldownTicks(player);
         }
 
@@ -195,7 +196,7 @@ public class SwordBlockingHandler {
         }
 
         return livingEntity.isUsingItem() && livingEntity.getUseItem()
-                .is(ModRegistry.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG);
+                .is(ModTags.Items.CAN_PERFORM_SWORD_BLOCKING_ITEM_TAG);
     }
 
     public static double getParryStrengthScale(Player player) {
@@ -207,7 +208,7 @@ public class SwordBlockingHandler {
             double currentUseDuration = DEFAULT_ITEM_USE_DURATION - player.getUseItemRemainingTicks();
             double parryStrengthScale =
                     1.0 - currentUseDuration / SwordBlockingMechanics.CONFIG.get(ServerConfig.class).parryWindow;
-            return Mth.clamp(parryStrengthScale, 0.0, 1.0);
+            return Math.clamp(parryStrengthScale, 0.0, 1.0);
         } else {
             return 0.0;
         }
